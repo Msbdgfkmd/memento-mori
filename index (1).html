@@ -1,0 +1,47 @@
+<!doctype html><html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мөнх бусыг сана · Memento Mori</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#182d49;font:16px/1.6 system-ui}main{max-width:660px;margin:auto;padding:6vh 18px;text-align:center}header{letter-spacing:4px;font:italic 18px Georgia;color:#285eb8}h1,h2{font:normal clamp(32px,7vw,54px)/1.15 Georgia,serif;margin:18px 0}h2{font-size:30px}p{max-width:490px;margin:16px auto}form,article{margin:32px auto 16px;background:white;border:1px solid #deded8;border-radius:20px;padding:clamp(16px,5vw,36px);box-shadow:0 10px 34px #142b4e08}form{max-width:460px}label{font-weight:600}input,button{appearance:none;width:100%;min-width:0;border-radius:10px;padding:14px;font:inherit;margin-top:12px;border:1px solid #bcc7d6;color:inherit;background:white;display:block;height:56px}button{background:#205ac1;color:white;cursor:pointer;border:none;font-weight:600}button:hover{background:#17438f}small,footer{color:#56677c;font-size:14px}strong,h2 b{color:#205ac1}h2 b{display:block;font:56px Georgia}section{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;max-width:310px;margin:24px auto;align-items:center}i{aspect-ratio:1;border:1.5px solid #b7c3d2;border-radius:50%}.done{background:#205ac1;border-color:#205ac1}.next{border:3px solid #205ac1}section b{grid-column:5/9;text-align:right;font:28px Georgia}details{text-align:left;margin:20px 0}summary{cursor:pointer;font-weight:bold}div{display:flex;justify-content:space-between;border-bottom:1px solid #e6e9ec;padding:10px 0;gap:12px;text-align:left}div b{text-align:right}aside{background:#edf4ff;padding:16px;border-radius:12px;margin-top:20px}footer{margin:30px auto;max-width:480px}svg{display:block;margin:0 auto 15px}
+</style>
+<main><header><svg width="100" height="74" viewBox="0 0 100 74" fill="none" stroke="currentColor"><defs><path id="ray" d="M50 4V15"/></defs><g id="sun"></g><path d="M20 50a30 30 0 0 1 60 0M2 50H98M14 56H86M26 62H74M38 68H62"/><path fill="currentColor" d="M50 25Q52 45 71 47Q52 48 50 50Q48 48 29 47Q48 45 50 25"/></svg>Memento Mori</header>
+<h1>Мөнх бусыг сана</h1>
+<p>Амьдралынхаа долоо хоног бүрийг нэг тойргоор тэмдэглэж, өнгөрсөн өдрүүдийнхээ сайхан мөчүүдийг дурсаарай.</p>
+<small>90 хэсэг　·　52 долоо хоног　·　4,680 тойрог</small>
+<form><label for="birth">Та хэзээ төрсөн бэ?</label><input type="date" id="birth" required min="0001-01-01"><button>Хуанлиа тооцоолох</button></form>
+<small>Төрсөн огноог зөвхөн таны төхөөрөмж дээр тооцоолно.</small>
+<article hidden tabindex="-1" aria-live="polite"></article>
+<footer>Нэг хэсэг 364 хоногтой тул хэсгийн дугаар таны наснаас бага зэрэг зөрж болно. Хоосон тойргууд нь таны үлдсэн насыг илэрхийлэхгүй.</footer></main>
+<script>
+const $=s=>document.querySelector(s),input=$('input'),out=$('article'),pad=n=>String(n).padStart(2,'0'),day=86400000
+$('#sun').innerHTML=Array.from({length:17},(_,i)=>'<use href="#ray" transform="rotate('+((i-8)*10)+' 50 50)"/>').join('')
+function today(){let d=new Date();return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
+input.max=today()
+input.onfocus=()=>input.max=today()
+input.oninput=()=>{out.hidden=true;input.setCustomValidity('')}
+function calc(s,t){
+let b=new Date(s+'T00:00:00Z'),d=new Date(t+'T00:00:00Z'),days=(d-b)/day,w=Math.floor(days/7),f=Math.floor(w/52),r=w%52,y=d.getUTCFullYear()
+function anniversary(y){let a=new Date(b);a.setUTCFullYear(y);if(a.getUTCMonth()!=b.getUTCMonth())a.setUTCDate(0);return a}
+if(anniversary(y)>d)y--
+let a=(d-anniversary(y))/day,n=new Date(+b+(w+1)*7*day),weekday=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'][b.getUTCDay()]
+return {days,w,f,r,weekday,age:(y-b.getUTCFullYear())+' жил, '+Math.floor(a/7)+' долоо хоног, '+a%7+' хоног',date:n.getUTCFullYear()+' оны '+(n.getUTCMonth()+1)+' сарын '+n.getUTCDate()}
+}
+$('form').onsubmit=e=>{
+e.preventDefault()
+let s=input.value,t=today()
+if(!/^\d{4}-\d\d-\d\d$/.test(s)||s>t){input.setCustomValidity('Төрсөн огноогоо шалгана уу.');input.reportValidity();return}
+let {days,w,f,r,weekday,age,date}=calc(s,t),part=pad(f+1)
+out.innerHTML=`<h2>Таны амьдралын хуанли<b>${w.toLocaleString('en-US')}</b>бүтэн долоо хоног</h2>
+<details open><summary>Таны мэдээлэл</summary>${[['Төрсөн огноо',s.replaceAll('-','/')],['Өнөөдөр',t.replaceAll('-','/')],['Одоогийн нас',age],['Амьдарсан хоног',days],['Төрсөн гараг',weekday]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')}</details>
+${w>=4680?'<p>Та 01–90 дүгээр хэсгийн нийт <strong>4,680 тойргийг</strong> бүгдийг нь будна.</p>':`
+<h2>Нийт <strong>${w}</strong> тойрог будна</h2>
+<p>${f?(f===1?'01': '01–'+pad(f))+' дугаартай хэсгийг бүрэн будна.':'01 дүгээр хэсгээс эхэлнэ.'}</p>
+<strong>${part} дугаартай хэсэг · ${r}/52</strong>
+<p>${r?'Эхний '+r+' тойргийг зүүнээс баруун тийш, дээрээс доош дарааллаар будна.':'Энэ хэсгийг одоохондоо хоосон үлдээнэ.'}</p>
+<section aria-hidden="true">${Array.from({length:52},(_,i)=>'<i class="'+(i<r?'done':i===r?'next':'')+'"></i>').join('')}<b>${part}</b></section>
+<small>Цэнхэр тойрог бүр өнгөрсөн нэг долоо хоногийг илэрхийлнэ. Тод хүрээтэй тойргийг дараагийн удаа будна.</small>
+<aside>Дараагийн тэмдэглэгээ · ${part} дугаартай хэсгийн ${r+1}-р тойрог<br><strong>${date} — ${weekday} гараг</strong></aside>
+<p>Долоо хоног бүрийн <b>${weekday} гарагт</b> нэг тойрог будаарай.</p>`}
+${s.endsWith('-02-29')?'<small>Өндөр биш жилд насыг хоёрдугаар сарын 28-наас тооцов.</small>':''}
+<p>Долоо хоног бүр тойргоо будахдаа өнгөрсөн өдрүүдийнхээ сайхан мөчүүдийг дурсан санаарай. Өдөр бүр онцгой байх албагүй. Эгэл жирийн өдрүүд ч бидний амьдралын нандин хэсэг билээ.</p><p>Таны ирэх долоо хоногууд хайр, инээд хөөр, сайхан дурсамжаар дүүрэн байг.</p>`
+out.hidden=false;out.focus({preventScroll:true});out.scrollIntoView({block:'start'})
+}
+</script></html>
