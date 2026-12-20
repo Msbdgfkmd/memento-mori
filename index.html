@@ -1,22 +1,137 @@
-<!doctype html><html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мөнх бусыг сана · Memento Mori</title>
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Мөнх бусыг сана · Амьдралын хөтлөгч</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#182d49;font:16px/1.6 system-ui}main{max-width:660px;margin:auto;padding:6vh 18px;text-align:center}header{letter-spacing:4px;font:italic 18px Georgia;color:#285eb8}h1,h2{font:normal clamp(32px,7vw,54px)/1.15 Georgia,serif;margin:18px 0}h2{font-size:30px}p{max-width:490px;margin:16px auto}form,article{margin:32px auto 16px;background:white;border:1px solid #deded8;border-radius:20px;padding:clamp(16px,5vw,36px);box-shadow:0 10px 34px #142b4e08}form{max-width:460px}label{font-weight:600}input,button{appearance:none;width:100%;min-width:0;border-radius:10px;padding:14px;font:inherit;margin-top:12px;border:1px solid #bcc7d6;color:inherit;background:white;display:block;height:56px}button{background:#205ac1;color:white;cursor:pointer;border:none;font-weight:600}button:hover{background:#17438f}small,footer{color:#56677c;font-size:14px}strong,h2 b{color:#205ac1}h2 b{display:block;font:56px Georgia}section{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;max-width:310px;margin:24px auto;align-items:center}i{aspect-ratio:1;border:1.5px solid #b7c3d2;border-radius:50%}.done{background:#205ac1;border-color:#205ac1}.next{border:3px solid #205ac1}section b{grid-column:5/9;text-align:right;font:28px Georgia}details{text-align:left;margin:20px 0}summary{cursor:pointer;font-weight:bold}div{display:flex;justify-content:space-between;border-bottom:1px solid #e6e9ec;padding:10px 0;gap:12px;text-align:left}div b{text-align:right}aside{background:#edf4ff;padding:16px;border-radius:12px;margin-top:20px}footer{margin:30px auto;max-width:480px}svg{display:block;margin:0 auto 15px}
-</style>
-<main><header><svg width="100" height="74" viewBox="0 0 100 74" fill="none" stroke="currentColor"><defs><path id="ray" d="M50 4V15"/></defs><g id="sun"></g><path d="M20 50a30 30 0 0 1 60 0M2 50H98M14 56H86M26 62H74M38 68H62"/><path fill="currentColor" d="M50 25Q52 45 71 47Q52 48 50 50Q48 48 29 47Q48 45 50 25"/></svg>Memento Mori</header>
-<h1>Мөнх бусыг сана</h1>
-<p>Амьдралынхаа долоо хоног бүрийг нэг тойргоор тэмдэглэж, өнгөрсөн өдрүүдийнхээ сайхан мөчүүдийг дурсаарай.</p>
-<small>90 хэсэг　·　52 долоо хоног　·　4,680 тойрог</small>
-<form><label for="birth">Та хэзээ төрсөн бэ?</label><input type="date" id="birth" required min="0001-01-01"><button>Хуанлиа тооцоолох</button></form>
-<small>Төрсөн огноог зөвхөн таны төхөөрөмж дээр тооцоолно.</small>
-<article hidden tabindex="-1" aria-live="polite"></article>
-<footer>Нэг хэсэг 364 хоногтой тул хэсгийн дугаар таны наснаас бага зэрэг зөрж болно. Хоосон тойргууд нь таны үлдсэн насыг илэрхийлэхгүй.</footer></main>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#101115;font:16px/1.45 Arial,sans-serif}
+main{width:min(1180px,90%);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;min-height:100vh;min-height:100svh;padding:40px 0}
+h1,h2,p{margin:0}
+h1 svg{width:58%;display:block;overflow:visible}
+.intro{font-size:clamp(19px,1.8vw,25px);line-height:1.3;letter-spacing:-.035em;margin:30px 0 clamp(34px,5vh,62px);text-wrap:balance}
+h2{font-size:clamp(20px,1.8vw,25px);font-weight:800;letter-spacing:-.04em}
+.fields{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:clamp(10px,1.3vw,20px);margin:14px 0 20px}
+label{min-width:0;font-weight:500}
+input,button{font:inherit;color:inherit}
+input{display:block;width:100%;min-width:0;background:#f6f8fa;border:1.5px solid #a9bacc;border-radius:12px;height:clamp(52px,5vw,64px);padding:0 clamp(12px,1.4vw,20px);font-size:clamp(20px,2vw,26px);margin-top:6px;font-variant-numeric:tabular-nums}
+input::placeholder{color:#667481;opacity:1}
+input:focus{background:white;border-color:#047692}
+input[aria-invalid=true]{border-color:#b32937}
+#error{color:#a8172b;margin:-8px 0 14px;font-size:15px}
+#error:empty{display:none}
+button{cursor:pointer;touch-action:manipulation;min-height:48px}
+button{border:0;background:none;padding:0;font-weight:700}
+button:active{transform:scale(.985)}
+:focus-visible{outline:3px solid #007dbe;outline-offset:3px}
+.primary{display:flex;justify-content:center;align-items:center;position:relative;width:100%;background:#00dff4;border-radius:13px;min-height:clamp(54px,5vw,68px);font-size:clamp(19px,1.7vw,24px);letter-spacing:-.035em;font-weight:800}
+.primary svg{position:absolute;right:5%;width:27px}
+.primary:hover{background:#00cee9}
+#copy,#board{min-width:0}
+#help{display:flex;align-items:flex-start;gap:10px;color:#415264;margin:18px 0 0;font-size:16px}
+#help span{flex:none;border:1.5px solid;border-radius:50%;width:20px;line-height:17px;text-align:center;font-weight:700;margin-top:2px}
+.active #help{display:none}
+#guide{line-height:1.42}
+#guide small{display:block;margin-top:6px;font-size:15px;color:#425665}
+#next strong{display:block;font-size:20px;letter-spacing:-.03em}
+#next span{display:block;margin-top:5px}
+#info{font-size:15px;margin:15px 0;color:#455566;line-height:1.6}
+#more{width:100%}
+#board{min-width:0}
+#board{width:100%;max-width:min(580px,64vh);justify-self:center}
+.frame{position:relative;background:linear-gradient(125deg,#068bec,#02e0f4 26%,#6cd3eb 58%,#0088e3);padding:clamp(5px,.55vw,8px);border-radius:5% / 3.5%;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:2/3;background:white;border-radius:4% / 2.7%;touch-action:manipulation}
+#expand,#close{position:absolute;left:16px;top:16px;width:46px;min-height:46px;border-radius:50%;background:white;box-shadow:0 2px 14px #12354f20;display:grid;place-items:center}
+dialog{border:0;border-radius:18px;padding:0;width:min(96vw,850px);max-height:95dvh}
+dialog::backdrop{background:#0b1a2bbb}
+#close{position:sticky;z-index:2;margin-bottom:-46px;z-index:1;font-size:26px}
+#large{width:max(660px,100%)}
+#edit{color:#215b74;font-size:16px}
+#total{font-weight:900;letter-spacing:-.055em;font-size:clamp(48px,6vw,84px);line-height:1.1}
+#total:focus{outline:none}
+#guide{margin:20px 0;font-size:19px}
+#next{padding:16px 18px;background:#e6faff;border-radius:14px}
+#next b{display:block;font-size:20px;margin:4px 0}
+#switch{display:flex;gap:4px;padding:4px;border-radius:14px;background:#edf2f5;margin-bottom:10px}
+#switch button{flex:1;border-radius:10px;font-size:15px}
+#switch [aria-pressed=true]{background:white;box-shadow:0 1px 4px #17374b20}
+#legend{text-align:center;font-size:14px;margin-top:10px;color:#374b59}
+i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#038cc8;vertical-align:-2px;margin:0 5px}
+i+i{margin-left:18px;border:3px solid #073858;background:white}
+#board.zoom canvas{aspect-ratio:8/7}
+#board.zoom .frame{border-radius:22px}
+#board.zoom canvas{border-radius:16px}
+@media(max-width:800px){
+ main{display:flex;flex-direction:column;align-items:stretch;gap:22px;width:min(calc(100% - 40px),480px);padding:clamp(24px,5vh,42px) 0;min-height:auto}
+ h1 svg{width:48%;max-width:183px}
+ .intro{font-size:17px;margin:16px 0 24px;text-wrap:pretty}
+ .fields{margin:10px 0 16px}
+ label{font-size:15px}
+ #help{font-size:15px}
+ #board{max-width:none}
+ main.active{gap:14px;padding-top:10px}
+ main.active #copy{display:contents}
+ main.active #help{display:none}
+ main.active #result{order:0}
+ main.active #board{order:2}
+ main.active #more{display:contents}
+ #next{order:1;padding:12px 14px;font-size:15px}
+ #next strong{font-size:clamp(16px,4.1vw,18px)}
+ #info{order:3;margin:0 0 15px}
+ main.active #board.zoom{width:100%;align-self:center}
+ #guide{margin:10px 0 0;font-size:17px}
+ #next{margin-top:0}
+ #expand{left:10px;top:9px;min-height:40px;width:40px}
+}
+@media(min-width:801px){#more{margin-top:22px}}
+/* Keep the entire overview in view even on compact displays. */
+main.active #board{max-width:min(100%,580px,calc((100vh - 124px) / 1.5));max-width:min(100%,580px,calc((100svh - 124px) / 1.5));align-self:center}
+@media(max-height:470px){main.active #board{min-width:180px}}
+</style></head>
+<body><main>
+<div id="copy">
+<section id="start">
+<h1 aria-label="Мөнх бусыг сана"><svg viewBox="0 -15 3800 2600" fill="currentColor" stroke="currentColor" stroke-width="53" stroke-linejoin="round" aria-hidden="true"><path transform="translate(0 740) scale(1 -1)" d="M87 0V700H221L519 206H448L741 700H875L876 0H724L723 467H752L517 74H445L205 467H239V0Z"/><path transform="translate(945 740) scale(1 -1)" d="M421 -12Q338 -12 268.0 15.0Q198 42 146.5 91.0Q95 140 66.5 206.0Q38 272 38 350Q38 428 66.5 494.0Q95 560 146.5 609.0Q198 658 268.0 685.0Q338 712 421 712Q504 712 573.5 685.0Q643 658 694.5 609.5Q746 561 774.5 495.0Q803 429 803 350Q803 272 774.5 205.5Q746 139 694.5 90.5Q643 42 573.5 15.0Q504 -12 421 -12ZM421 126Q462 126 497.0 138.0Q532 150 560.0 173.0Q588 196 607.0 229.0Q626 262 635 303H207Q215 262 234.0 229.0Q253 196 281.5 173.0Q310 150 345.0 138.0Q380 126 421 126ZM210 412H631Q625 447 606.0 477.0Q587 507 559.0 528.5Q531 550 495.5 562.0Q460 574 421 574Q382 574 346.5 562.0Q311 550 283.0 528.5Q255 507 236.0 477.0Q217 447 210 412Z"/><path transform="translate(1769 740) scale(1 -1)" d="M567 0V700H729V0ZM87 0V700H249V0ZM237 287V424H579V287Z"/><path transform="translate(2568 740) scale(1 -1)" d="M10 0 260 358 26 700H213L358 488L503 700H693L460 365L712 0H521L358 232L197 0Z"/><path transform="translate(0 1620) scale(1 -1)" d="M87 0V700H652V571H248V427H442Q569 427 635.5 374.0Q702 321 702 220Q702 116 628.0 58.0Q554 0 419 0ZM248 120H410Q472 120 505.0 144.5Q538 169 538 216Q538 308 410 308H248Z"/><path transform="translate(720 1620) scale(1 -1)" d="M72 9 111 132Q169 115 208.5 122.5Q248 130 279 178L313 229L328 246L560 700H719L421 146Q381 71 326.5 31.0Q272 -9 207.0 -14.5Q142 -20 72 9ZM325 111 9 700H182L414 230Z"/><path transform="translate(1426 1620) scale(1 -1)" d="M418 -12Q337 -12 267.5 14.5Q198 41 147.0 90.0Q96 139 67.5 205.0Q39 271 39 350Q39 429 67.5 495.0Q96 561 147.5 610.0Q199 659 268.0 685.5Q337 712 419 712Q510 712 583.5 680.5Q657 649 707 588L603 492Q567 533 523.0 553.5Q479 574 427 574Q378 574 337.0 558.0Q296 542 266.0 512.0Q236 482 219.5 441.0Q203 400 203 350Q203 300 219.5 259.0Q236 218 266.0 188.0Q296 158 337.0 142.0Q378 126 427 126Q479 126 523.0 146.5Q567 167 603 209L707 113Q657 52 583.5 20.0Q510 -12 418 -12Z"/><path transform="translate(2134 1620) scale(1 -1)" d="M87 0V700H248V470H426Q553 470 622.0 413.5Q691 357 691 244Q691 124 614.5 62.0Q538 0 403 0ZM248 120H394Q456 120 492.0 151.0Q528 182 528 241Q528 299 492.5 324.5Q457 350 394 350H248ZM780 0V700H941V0Z"/><path transform="translate(3144 1620) scale(1 -1)" d="M87 0V700H581L580 568H210L247 605L248 0Z"/><path transform="translate(0 2500) scale(1 -1)" d="M418 -12Q337 -12 267.5 14.5Q198 41 147.0 90.0Q96 139 67.5 205.0Q39 271 39 350Q39 429 67.5 495.0Q96 561 147.5 610.0Q199 659 268.0 685.5Q337 712 419 712Q510 712 583.5 680.5Q657 649 707 588L603 492Q567 533 523.0 553.5Q479 574 427 574Q378 574 337.0 558.0Q296 542 266.0 512.0Q236 482 219.5 441.0Q203 400 203 350Q203 300 219.5 259.0Q236 218 266.0 188.0Q296 158 337.0 142.0Q378 126 427 126Q479 126 523.0 146.5Q567 167 603 209L707 113Q657 52 583.5 20.0Q510 -12 418 -12Z"/><path transform="translate(708 2500) scale(1 -1)" d="M8 0 320 700H480L793 0H623L367 618H431L174 0ZM164 150 207 273H567L611 150Z"/><path transform="translate(1489 2500) scale(1 -1)" d="M567 0V700H729V0ZM87 0V700H249V0ZM237 287V424H579V287Z"/><path transform="translate(2288 2500) scale(1 -1)" d="M8 0 320 700H480L793 0H623L367 618H431L174 0ZM164 150 207 273H567L611 150Z"/></svg></h1>
+<p class="intro">Амьдрах цаг хугацаа хязгаартайг сануулах хөтлөгч.</p>
+<form novalidate autocomplete="off">
+<h2>Төрсөн огноо</h2>
+<div class="fields">
+<label>Он<input id="year" inputmode="numeric" placeholder="2006" enterkeyhint="next" aria-describedby="error"></label>
+<label>Сар<input id="month" inputmode="numeric" placeholder="06" enterkeyhint="next" aria-describedby="error"></label>
+<label>Өдөр<input id="date" inputmode="numeric" placeholder="17" enterkeyhint="done" aria-describedby="error"></label>
+</div>
+<p id="error" role="alert"></p>
+<button class="primary">Тооцоолох<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 12h25M15 2l10 10-10 10"/></svg></button>
+</form>
+</section>
+<section id="result" hidden>
+<button id="edit">← Огноо засах</button>
+<h2 tabindex="-1" id="total"></h2>
+<p>бүтэн долоо хоног өнгөрчээ.</p>
+<p id="guide"></p>
+</section>
+<section id="more" hidden>
+<div id="next"></div>
+<p id="info"></p>
+</section>
+<p id="help"><span aria-hidden="true">i</span>Нэг тойрог нь нэг бүтэн долоо хоног. Төрсөн огноогоо оруулаад хэдэн тойрог будах, аль гарагт дараагийн тойргоо тэмдэглэхээ мэдээрэй.</p>
+</div>
+<section id="board" aria-label="Амьдралын хөтлөгч">
+<div id="switch" hidden><button id="all">Бүгд</button><button id="current"></button></div>
+<div class="frame">
+<canvas id="map" width="720" height="1080" role="img" aria-label="90 хэсэг, нийт 4,680 тойрог"></canvas>
+<button id="expand" aria-label="Хөтлөгчийг томруулах"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7m0-7-7 7M3 14v7h7m-7 0 7-7"/></svg></button>
+</div>
+<div id="legend" hidden><i></i>Будах <span id="nextKey"><i style="background:white;border:3px solid #073858;margin-left:16px"></i>Дараагийнх</span></div>
+</section>
+</main>
+<dialog aria-label="Томруулсан хөтлөгч"><button id="close" aria-label="Хаах">×</button><canvas id="large" width="1440" height="2160"></canvas></dialog>
 <script>
-const $=s=>document.querySelector(s),input=$('input'),out=$('article'),pad=n=>String(n).padStart(2,'0'),day=86400000
-$('#sun').innerHTML=Array.from({length:17},(_,i)=>'<use href="#ray" transform="rotate('+((i-8)*10)+' 50 50)"/>').join('')
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),day=86400000
 function today(){let d=new Date();return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
-input.max=today()
-input.onfocus=()=>input.max=today()
-input.oninput=()=>{out.hidden=true;input.setCustomValidity('')}
 function calc(s,t){
 let b=new Date(s+'T00:00:00Z'),d=new Date(t+'T00:00:00Z'),days=(d-b)/day,w=Math.floor(days/7),f=Math.floor(w/52),r=w%52,y=d.getUTCFullYear()
 function anniversary(y){let a=new Date(b);a.setUTCFullYear(y);if(a.getUTCMonth()!=b.getUTCMonth())a.setUTCDate(0);return a}
@@ -24,24 +139,258 @@ if(anniversary(y)>d)y--
 let a=(d-anniversary(y))/day,n=new Date(+b+(w+1)*7*day),weekday=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'][b.getUTCDay()]
 return {days,w,f,r,weekday,age:(y-b.getUTCFullYear())+' жил, '+Math.floor(a/7)+' долоо хоног, '+a%7+' хоног',date:n.getUTCFullYear()+' оны '+(n.getUTCMonth()+1)+' сарын '+n.getUTCDate()}
 }
-$('form').onsubmit=e=>{
-e.preventDefault()
-let s=input.value,t=today()
-if(!/^\d{4}-\d\d-\d\d$/.test(s)||s>t){input.setCustomValidity('Төрсөн огноогоо шалгана уу.');input.reportValidity();return}
-let {days,w,f,r,weekday,age,date}=calc(s,t),part=pad(f+1)
-out.innerHTML=`<h2>Таны амьдралын хуанли<b>${w.toLocaleString('en-US')}</b>бүтэн долоо хоног</h2>
-<details open><summary>Таны мэдээлэл</summary>${[['Төрсөн огноо',s.replaceAll('-','/')],['Өнөөдөр',t.replaceAll('-','/')],['Одоогийн нас',age],['Амьдарсан хоног',days],['Төрсөн гараг',weekday]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')}</details>
-${w>=4680?'<p>Та 01–90 дүгээр хэсгийн нийт <strong>4,680 тойргийг</strong> бүгдийг нь будна.</p>':`
-<h2>Нийт <strong>${w}</strong> тойрог будна</h2>
-<p>${f?(f===1?'01': '01–'+pad(f))+' дугаартай хэсгийг бүрэн будна.':'01 дүгээр хэсгээс эхэлнэ.'}</p>
-<strong>${part} дугаартай хэсэг · ${r}/52</strong>
-<p>${r?'Эхний '+r+' тойргийг зүүнээс баруун тийш, дээрээс доош дарааллаар будна.':'Энэ хэсгийг одоохондоо хоосон үлдээнэ.'}</p>
-<section aria-hidden="true">${Array.from({length:52},(_,i)=>'<i class="'+(i<r?'done':i===r?'next':'')+'"></i>').join('')}<b>${part}</b></section>
-<small>Цэнхэр тойрог бүр өнгөрсөн нэг долоо хоногийг илэрхийлнэ. Тод хүрээтэй тойргийг дараагийн удаа будна.</small>
-<aside>Дараагийн тэмдэглэгээ · ${part} дугаартай хэсгийн ${r+1}-р тойрог<br><strong>${date} — ${weekday} гараг</strong></aside>
-<p>Долоо хоног бүрийн <b>${weekday} гарагт</b> нэг тойрог будаарай.</p>`}
-${s.endsWith('-02-29')?'<small>Өндөр биш жилд насыг хоёрдугаар сарын 28-наас тооцов.</small>':''}
-<p>Долоо хоног бүр тойргоо будахдаа өнгөрсөн өдрүүдийнхээ сайхан мөчүүдийг дурсан санаарай. Өдөр бүр онцгой байх албагүй. Эгэл жирийн өдрүүд ч бидний амьдралын нандин хэсэг билээ.</p><p>Таны ирэх долоо хоногууд хайр, инээд хөөр, сайхан дурсамжаар дүүрэн байг.</p>`
-out.hidden=false;out.focus({preventScroll:true});out.scrollIntoView({block:'start'})
+const fields=[$('#year'),$('#month'),$('#date')]
+const num=n=>n.toLocaleString('en-US')
+fields.forEach((el,i)=>{
+  el.onfocus=()=>el.select()
+  el.oninput=e=>{
+    $('#error').textContent=''
+    const digits=el.value.replace(/\D/g,'')
+    if(!i && digits.length===8){
+      fields.forEach((field,j)=>field.value=[digits.slice(0,4),digits.slice(4,6),digits.slice(6)][j])
+      fields[2].focus()
+      return
+    }
+    el.value=digits.slice(0,i?2:4)
+    if(i<2 && (el.value.length===(i?2:4)||i===1&&+el.value>1) && e.inputType==='insertText')fields[i+1].focus()
+  }
+  el.onkeydown=e=>{
+    if(e.key==='Enter' && i<2){e.preventDefault();fields[i+1].focus()}
+    if(e.key==='Backspace' && !el.value && i)fields[i-1].focus()
+  }
+})
+function validate(y,m,d,t){
+  if(!/^\d{4}$/.test(y)||+y<1)return [0,'Оноо дөрвөн оронтой тоогоор оруулна уу.']
+  if(!(m>=1 && m<=12))return [1,'Сараа 1–12 хүртэлх тоогоор оруулна уу.']
+  const s=[y,pad(m),pad(d)].join('-')
+  const b=new Date(s+'T00:00:00Z')
+  if(!Number.isFinite(+b)||b.toISOString().slice(0,10)!==s)return [2,'Энэ сарын өдрийг зөв оруулсан эсэхээ шалгана уу.']
+  if(s>t)return [0,'Төрсөн огноо өнөөдрөөс хойш байж болохгүй.']
+  return s
 }
-</script></html>
+// Each slot is one 52-week section. Preserve the printed tracker's blank spaces.
+const slots=Array.from({length:96},(_,i)=>i).filter(i=>i>=4&&i!==76&&i!==95)
+const points=slots.flatMap((slot,index)=>Array.from({length:52},(_,j)=>({
+  x:19+(slot%8)*86+(j%8)*10,y:26+Math.floor(slot/8)*87+Math.floor(j/8)*10,
+  section:index+1,week:j+1
+})))
+const map=$('#map'),board=$('#board'),dialog=$('dialog')
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+let ownHash=false,data=null,birth='',asOf='',frame=0,timer=0,zoom=false
+function stop(){
+  cancelAnimationFrame(frame)
+  clearTimeout(timer)
+  map.style.aspectRatio=""
+}
+function context(canvas,detail=false){
+  const width=detail?800:720,height=detail?700:1080
+  const scale=canvas===$('#large')?2:Math.min(2,Math.max(1,Math.ceil(canvas.clientWidth*(devicePixelRatio||1)/width)))
+  if(canvas.width!==width*scale)canvas.width=width*scale
+  if(canvas.height!==height*scale)canvas.height=height*scale
+  const ctx=canvas.getContext('2d')
+  ctx.setTransform(scale,0,0,scale,0,0)
+  ctx.clearRect(0,0,width,height)
+  return ctx
+}
+function circles(ctx,from,to,filled){
+  ctx.beginPath()
+  for(let i=from;i<to;i++){
+    const {x,y}=points[i]
+    ctx.moveTo(x+3.95,y)
+    ctx.arc(x,y,3.95,0,2*Math.PI)
+  }
+  if(filled){ctx.fillStyle='#038cc8';ctx.fill()}
+  else{ctx.strokeStyle='#89939b';ctx.lineWidth=1;ctx.stroke()}
+}
+function marker(ctx){
+  if(!data||data.w>=4680)return
+  const p=points[data.w]
+  ctx.beginPath()
+  ctx.arc(p.x,p.y,3.6,0,Math.PI*2)
+  ctx.lineWidth=2.3;ctx.strokeStyle='#073858';ctx.stroke()
+  const slot=slots[data.f]
+  ctx.lineWidth=2;ctx.strokeStyle='#007db8'
+  ctx.strokeRect(12+slot%8*86,18+Math.floor(slot/8)*87,84,77)
+}
+function overview(canvas,count){
+  const ctx=context(canvas)
+  circles(ctx,count,4680,false)
+  circles(ctx,0,count,true)
+  if(data&&count===data.w)marker(ctx)
+  return ctx
+}
+function detail(){
+  const ctx=context(map,true)
+  for(let i=0;i<52;i++){
+    const x=64+i%8*96,y=62+Math.floor(i/8)*96
+    ctx.beginPath();ctx.arc(x,y,35,0,2*Math.PI)
+    if(i<data.r){ctx.fillStyle='#038cc8';ctx.fill()}
+    else{
+      ctx.strokeStyle=i===data.r?'#073858':'#a4b3bd'
+      ctx.lineWidth=i===data.r?7:3;ctx.stroke()
+    }
+  }
+  ctx.fillStyle='#101115';ctx.font='bold 58px Arial';ctx.textAlign='right'
+  ctx.fillText(pad(data.f+1),770,659)
+}
+function state(isDetail){
+  zoom=isDetail
+  board.classList.toggle('zoom',zoom)
+  $('#expand').hidden=zoom
+  $('#all').setAttribute('aria-pressed',String(!zoom))
+  $('#current').setAttribute('aria-pressed',String(zoom))
+  map.setAttribute('aria-label',zoom?pad(data.f+1)+' дугаартай хэсэг, '+data.r+' тойрог будна.':'90 хэсэг, нийт 4,680 тойрог'+(data?', үүнээс '+Math.min(data.w,4680)+' тойргийг будна.':''))
+}
+function view(isDetail,animate=true){
+  stop()
+  state(isDetail&&data&&data.w<4680||false)
+  if(zoom)detail()
+  else overview(map,data?Math.min(data.w,4680):0)
+  if(zoom && animate && matchMedia('(max-width:800px)').matches && board.getBoundingClientRect().bottom>window.innerHeight){
+    board.scrollIntoView({block:'end',behavior:motion.matches?'auto':'smooth'})
+  }
+  if(animate&&!motion.matches&&map.animate){
+    map.animate([{opacity:.35,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:310,easing:'ease-out'})
+  }
+}
+// All timings are milliseconds. The overview remains interactive throughout.
+const timing={settle:480,fill:3200,hold:1750,zoom:880}
+function focusSection(){
+  if(!data||data.w>=4680)return
+  if(motion.matches){view(true,false);return}
+  const p=points[data.f*52]
+  const ctx=map.getContext('2d'),density=map.width/720
+  let start
+  function step(now){
+    if(start===undefined)start=now
+    const t=Math.min(1,(now-start)/timing.zoom)
+    if(t===1){view(true,false);if(board.getBoundingClientRect().top<0)board.scrollIntoView({block:'center',behavior:'smooth'});return}
+    const u=t*t*(3-2*t)
+    // Move the section's first dot to the matching spot in the enlarged view.
+    const scale=1+7.64*u
+    const h=1080-450*u
+    const x=57.6*u-p.x*8.64*u
+    const y=55.8*u-p.y*8.64*u
+    map.style.aspectRatio='720 / '+h
+    ctx.setTransform(1,0,0,1,0,0)
+    ctx.clearRect(0,0,map.width,map.height)
+    const dy=density*1080/h
+    ctx.setTransform(density*scale,0,0,dy*scale,density*x,dy*y)
+    for(let k=0;k<90;k++){
+      const a=points[k*52]
+      if(x+(a.x+75)*scale<0||x+(a.x-5)*scale>720||
+         y+(a.y+65)*scale<0||y+(a.y-5)*scale>h)continue
+      const first=k*52,end=first+52,split=Math.min(end,Math.max(first,data.w))
+      if(first<split)circles(ctx,first,split,true)
+      if(split<end)circles(ctx,split,end,false)
+    }
+    ctx.globalAlpha=1-u
+    marker(ctx)
+    ctx.globalAlpha=1
+    const next=points[data.w]
+    ctx.beginPath();ctx.arc(next.x,next.y,3.6,0,2*Math.PI)
+    ctx.strokeStyle='#073858';ctx.lineWidth=.74;ctx.stroke()
+    frame=requestAnimationFrame(step)
+  }
+  frame=requestAnimationFrame(step)
+}
+function play(){
+  stop()
+  if(motion.matches){view(data.w<4680,false);return}
+  state(false)
+  const ctx=overview(map,0),count=Math.min(data.w,4680)
+  const bounds=board.getBoundingClientRect()
+  if(bounds.bottom>window.innerHeight||bounds.top<0)
+    board.scrollIntoView({block:'center',behavior:'smooth'})
+  const duration=count?Math.min(timing.fill,900+count*10):0
+  let start,painted=0
+  function tick(now){
+    if(start===undefined)start=now
+    const elapsed=now-start-timing.settle
+    if(elapsed<0){frame=requestAnimationFrame(tick);return}
+    const t=duration?Math.min(1,elapsed/duration):1
+    // Gentle acceleration and deceleration, with a steady middle.
+    const target=t===1?count:Math.floor(count*(t-.72*Math.sin(2*Math.PI*t)/(2*Math.PI)))
+    if(target>painted)circles(ctx,painted,target,true)
+    painted=target
+    if(t<1){frame=requestAnimationFrame(tick);return}
+    marker(ctx)
+    if(data.w<4680)timer=setTimeout(focusSection,timing.hold)
+  }
+  frame=requestAnimationFrame(tick)
+}
+$('#all').onclick=()=>view(false)
+$('#current').onclick=()=>view(true)
+$('#expand').onclick=()=>{
+  view(false,false)
+  dialog.showModal()
+  overview($('#large'),data?Math.min(data.w,4680):0)
+  dialog.scrollTop=dialog.scrollLeft=0
+  if(data&&data.w<4680){
+    const p=points[data.w]
+    dialog.scrollLeft=p.x*$('#large').clientWidth/720-dialog.clientWidth/2
+    dialog.scrollTop=p.y*$('#large').clientHeight/1080-dialog.clientHeight/2
+  }
+}
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+function results(s,animate){
+  birth=s
+  asOf=today()
+  data=calc(s,asOf)
+  const {w,r,f,weekday,date,days,age}=data,part=pad(f+1),full=w>=4680
+  $('#start').hidden=true
+  $('main').classList.add('active')
+  $('#result').hidden=$('#more').hidden=$('#legend').hidden=false
+  $('#switch').hidden=$('#nextKey').hidden=full
+  $('#current').textContent=full?'':part+'-р хэсэг · '+r+'/52'
+  $('#edit').textContent='← '+s.replaceAll('-','/')+' · Огноо засах'
+  $('#total').textContent=num(w)
+  const completed=f===0?'':f===1?'<b>01</b> дугаартай хэсгийг бүтэн будна. ':'<b>01–'+pad(f)+'</b> дугаартай хэсгүүдийг бүтэн будна. '
+  $('#guide').innerHTML=full?'01–90 дугаартай хэсгийн нийт <b>4,680 тойргийг</b> бүгдийг нь будна.':completed+(r?'<b>'+part+'</b> дугаартай хэсгийн <b>эхний '+r+' тойргийг</b> будаарай.':'<b>'+part+'</b> дугаартай хэсгийг одоогоор хоосон үлдээнэ.')+'<small>Зүүн дээд булангаас эхлэн мөр бүрийг зүүнээс баруун тийш будна.</small>'
+  $('#next').innerHTML=full?'Та хөтлөгчийнхөө бүх хэсгийг дүүргэлээ.':'<strong>'+weekday+' гараг бүр нэг тойрог будаарай.</strong><span>Дараагийн удаа — '+date+'<br>'+part+' дугаартай хэсэг · '+(r+1)+'-р тойрог</span>'
+  $('#info').innerHTML='Төрсөн огноо — '+s.replaceAll('-','/')+' · '+weekday+'<br>Өнөөдөр — '+asOf.replaceAll('-','/')+'<br>Нас — '+age+'<br>Амьдарсан хоног — '+num(days)+'<br>Нийт будах тойрог — '+num(Math.min(w,4680))+(s.endsWith('02-29')?'<br>Өндөр биш жилд насыг хоёрдугаар сарын 28-наас тооцов.':'')
+  if(animate){
+
+    $('#total').focus({preventScroll:true})
+    window.scrollTo(0,0)
+    play()
+  }else view(!full,false)
+}
+function resetView(){
+  if(dialog.open)dialog.close()
+  data=null;birth=''
+  $('main').classList.remove('active')
+  $('#result').hidden=$('#more').hidden=$('#switch').hidden=$('#legend').hidden=true
+  $('#start').hidden=false
+  view(false,false)
+  window.scrollTo(0,0)
+}
+$('form').oninput=()=>fields.forEach(field=>field.removeAttribute('aria-invalid'))
+$('form').onsubmit=e=>{
+  e.preventDefault()
+  const s=validate(...fields.map(el=>el.value),today())
+  if(Array.isArray(s)){
+    $('#error').textContent=s[1]
+    fields[s[0]].setAttribute('aria-invalid','true')
+    fields[s[0]].focus()
+    return
+  }
+  if(location.hash!=="#result"){location.hash="result";ownHash=true}
+  results(s,true)
+}
+$('#edit').onclick=()=>{
+  resetView()
+  if(ownHash&&location.hash==='#result')history.back()
+  fields[0].focus()
+}
+window.onhashchange=()=>{
+  if(location.hash!=='#result'){if(data)resetView()}
+  else if(!data)$('form').requestSubmit()
+}
+document.onvisibilitychange=()=>{
+  if(!document.hidden&&birth&&today()!==asOf){if(dialog.open)dialog.close();results(birth,false)}
+}
+if(motion.addEventListener)motion.addEventListener('change',()=>{if(motion.matches&&data)view(true,false)})
+view(false,false)
+</script></body></html>
